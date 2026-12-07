@@ -30,7 +30,8 @@ while true do
     redstone.setOutput(side, on)
 
     if player and not last_player then
-        handler:write(string.format("%s in %dm range\n", player, range))
+        local pos = detector.getPlayerPos(player)
+        handler:write(string.format("%s in %dm range: (x=%d, y=%d, z=%d)\n", player, range, pos.x, pos.y, pos.z))
         handler:flush()
     end
 

@@ -15,10 +15,15 @@ if not handler then
     return
 end
 
-local ntfy_api = ntfy.new({
+local ntfy_api, r = ntfy.new({
     url_path = "/url.env",
     topic_path = "/topic.env"
 })
+
+if not ntfy_api then
+    print(r)
+    return
+end
 
 local last_player
 

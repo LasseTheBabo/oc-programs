@@ -35,7 +35,7 @@ while true do
     end
 
     if not player and last_player then
-        handler:write(string.format("%s no longer in %dm range\n", player, range))
+        handler:write(string.format("%s no longer in %dm range\n", last_player, range))
         handler:flush()
     end
 

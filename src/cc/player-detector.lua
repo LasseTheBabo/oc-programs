@@ -1,3 +1,5 @@
+local ntfy = require("ntfy")
+
 local detector = peripheral.find("playerDetector")
 
 local side = "back"
@@ -13,7 +15,11 @@ if not handler then
     return
 end
 
-local player
+local ntfy_api = ntfy.new({
+    url_path = "/url.env",
+    topic_path = "/topic.env"
+})
+
 local last_player
 
 while true do
@@ -31,12 +37,17 @@ while true do
 
     if player and not last_player then
         local pos = detector.getPlayerPos(player)
-        handler:write(string.format("%s in %dm range: (x=%d, y=%d, z=%d)\n", player, range, pos.x, pos.y, pos.z))
+        local msg = string.format("%s in %dm range: (x=%d, y=%d, z=%d)\n", player, range, pos.x, pos.y, pos.z)
+
+        ntfy_api:notify(msg)
+        handler:write(msg)
         handler:flush()
     end
 
     if not player and last_player then
-        handler:write(string.format("%s no longer in %dm range\n", last_player, range))
+        local msg = string.format("%s no longer in %dm range\n", last_player, range)
+        
+        handler:write(msg)
         handler:flush()
     end
 

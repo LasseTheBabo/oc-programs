@@ -13,12 +13,12 @@ if not handler then
     return
 end
 
-local on = false
-local last_on = false
+local player
+local last_player
 
 while true do
-    on = true
-    local player = ""
+    local on = true
+    local player
 
     for _, name in ipairs(detector.getPlayersInRange(range)) do
         if blacklist[name] then
@@ -29,16 +29,16 @@ while true do
 
     redstone.setOutput(side, on)
 
-    if on and not last_on then
+    if player and not last_player then
         handler:write(string.format("%s in %dm range\n", player, range))
         handler:flush()
     end
 
-    if not on and last_on then
+    if not player and last_player then
         handler:write(string.format("%s no longer in %dm range\n", player, range))
         handler:flush()
     end
 
-    last_on = on
+    last_player = player
     sleep(1)
 end

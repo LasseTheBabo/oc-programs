@@ -9,7 +9,7 @@
 -- added electrolysis machine calculations
 -- too many fixes to count...
 -- put security checks in another thread for faster response
--- added preset1
+-- added preset
 
 local component = require("component")
 local computer = require("computer")

@@ -1,4 +1,5 @@
 local ntfy = require("ntfy")
+local blacklist = require("blacklist") or {}
 
 local detector = peripheral.find("playerDetector")
 
@@ -25,37 +26,41 @@ if not ntfy_api then
     return
 end
 
-local last_player
+local last_present = {}
 
 while true do
     local on = true
-    local player
+    local present = {}
 
     for _, name in ipairs(detector.getPlayersInRange(range)) do
         if blacklist[name] then
             on = false
-            player = name
+            present[name] = true
         end
     end
 
     redstone.setOutput(side, on)
 
-    if player and not last_player then
-        local pos = detector.getPlayerPos(player)
-        local msg = string.format("%s in %dm range: (x=%d, y=%d, z=%d)\n", player, range, pos.x, pos.y, pos.z)
+    for name in pairs(present) do
+        if not last_present[name] then
+            local pos = detector.getPlayerPos(name)
+            local msg = string.format("%s in %dm range: (x=%d, y=%d, z=%d)\n", name, range, pos.x, pos.y, pos.z)
 
-        ntfy_api:notify(msg)
-        handler:write(msg)
-        handler:flush()
+            ntfy_api:notify(msg)
+            handler:write(msg)
+            handler:flush()
+        end
     end
 
-    if not player and last_player then
-        local msg = string.format("%s no longer in %dm range\n", last_player, range)
-        
-        handler:write(msg)
-        handler:flush()
+    for name in pairs(last_present) do
+        if not present[name] then
+            local msg = string.format("%s no longer in %dm range\n", name, range)
+
+            handler:write(msg)
+            handler:flush()
+        end
     end
 
-    last_player = player
+    last_present = present
     sleep(1)
 end

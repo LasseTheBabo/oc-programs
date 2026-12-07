@@ -6,9 +6,6 @@ local detector = peripheral.find("playerDetector")
 local side = "back"
 local range = 500
 local log_path = "/detector.log"
-local blacklist = {
-    ["JoniDev"] = true
-}
 
 local handler, r = io.open(log_path, "a")
 if not handler then

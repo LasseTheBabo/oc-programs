@@ -1,0 +1,11 @@
+{
+    "Lua.diagnostics.globals": [
+        "rednet",
+        "redstone",
+        "start",
+        "stop"
+    ],
+    "Lua.diagnostics.disable": [
+        "undefined-field"
+    ]
+}

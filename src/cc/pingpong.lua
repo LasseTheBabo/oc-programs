@@ -73,7 +73,6 @@ end
 
 while true do
     local e, id, msg, p = os.pullEvent()
-    print(e, id, msg, p)
     if e == "rednet_message" and p == protocol and type(msg) == "table" then
         if lastSeen[id] then
             lastSeen[id] = os.clock()

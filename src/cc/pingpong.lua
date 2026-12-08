@@ -18,9 +18,12 @@ local lastSeen = {}
 local claimed = {}
 local notifyAt = {}
 
+local total = 0
+
 for _, id in ipairs(peers) do
     if id ~= me then
         lastSeen[id] = os.clock()
+        total = total + 1
     end
 end
 
@@ -40,6 +43,8 @@ local function check()
             notifyAt[id] = nil
         end
     end
+
+    if #alive * 2 >= total then return end
 
     table.sort(alive)
     local rank = 0

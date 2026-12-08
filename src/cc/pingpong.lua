@@ -3,7 +3,7 @@ local peers = require("peers")
 local timeout = 1
 local interval = 0.5
 local protocol = "mesh_hb"
-local side = "back"
+local side = "bottom"
 
 peripheral.find("modem", rednet.open)
 
@@ -29,7 +29,9 @@ local function check()
         end
     end
 
-    redstone.setOutput(side, #missing == 0)
+    if side then
+        redstone.setOutput(side, #missing == 0)
+    end
 end
 
 while true do
@@ -39,7 +41,7 @@ while true do
         if lastSeen[id] then
             lastSeen[id] = os.clock()
         end
-    elseif e == "timer" then
+    elseif e == "timer" and id == timer then -- timer id not computer id
         rednet.broadcast("hb", protocol)
         timer = os.startTimer(interval)
         check()

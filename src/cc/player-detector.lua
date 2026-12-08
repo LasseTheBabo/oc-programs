@@ -25,6 +25,10 @@ end
 
 local last_present = {}
 
+local function time()
+    return os.date("!%Y-%m-%d %H:%M:%S", math.floor(os.epoch("UTC") / 1000))
+end
+
 while true do
     local on = true
     local present = {}
@@ -41,7 +45,7 @@ while true do
     for name in pairs(present) do
         if not last_present[name] then
             local pos = detector.getPlayerPos(name)
-            local msg = string.format("%s in %dm range: (x=%d, y=%d, z=%d)\n", name, range, pos.x, pos.y, pos.z)
+            local msg = string.format("[%s] %s in %dm range: (x=%d, y=%d, z=%d)\n", time(), name, range, pos.x, pos.y, pos.z)
 
             ntfy_api:notify(msg)
             handler:write(msg)
@@ -51,7 +55,7 @@ while true do
 
     for name in pairs(last_present) do
         if not present[name] then
-            local msg = string.format("%s no longer in %dm range\n", name, range)
+            local msg = string.format("[%s] %s no longer in %dm range\n", time(), name, range)
 
             handler:write(msg)
             handler:flush()

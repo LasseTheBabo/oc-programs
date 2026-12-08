@@ -3,7 +3,10 @@
         "rednet",
         "redstone",
         "start",
-        "stop"
+        "stop",
+        "peripheral",
+        "sleep",
+        "http"
     ],
     "Lua.diagnostics.disable": [
         "undefined-field"

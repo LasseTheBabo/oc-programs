@@ -1,8 +1,11 @@
 local peers = require("peers")
+
 local timeout = 1
 local interval = 0.5
 local protocol = "mesh_hb"
 local side = "back"
+
+peripheral.find("modem", rednet.open)
 
 local lastSeen = {}
 

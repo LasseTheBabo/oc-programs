@@ -5,6 +5,7 @@ local timeout = 1
 local interval = 0.5
 local protocol = "mesh_hb"
 local me = os.getComputerID()
+local side = "bottom"
 
 peripheral.find("modem", rednet.open)
 
@@ -64,11 +65,15 @@ local function check()
             end
         end
     end
+
+    if side then
+        redstone.setOutput(side, #down == 0)
+    end
 end
 
 while true do
     local e, id, msg, p = os.pullEvent()
-
+    print(e, id, msg, p)
     if e == "rednet_message" and p == protocol and type(msg) == "table" then
         if lastSeen[id] then
             lastSeen[id] = os.clock()

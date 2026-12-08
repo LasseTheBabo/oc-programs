@@ -17,11 +17,7 @@ local ntfy_api, r = ntfy.new({
     url_path = "/url.env",
     topic_path = "/topic.env"
 })
-
-if not ntfy_api then
-    print(r)
-    return
-end
+if not ntfy_api then error(r) end
 
 local last_present = {}
 

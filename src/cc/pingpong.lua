@@ -45,7 +45,7 @@ local function check()
         end
     end
 
-    if #alive * 2 >= total then return end
+    if #alive * 2 <= total then return end
 
     table.sort(alive)
     local rank = 0

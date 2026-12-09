@@ -1,5 +1,5 @@
-local ntfy = require("ntfy")
-local blacklist = require("blacklist") or {}
+local ntfy = require("/lib/ntfy")
+local blacklist = require("/etc/blacklist") or {}
 
 local detector = peripheral.find("playerDetector")
 

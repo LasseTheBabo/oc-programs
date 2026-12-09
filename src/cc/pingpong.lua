@@ -1,5 +1,5 @@
-local ntfy = require("ntfy")
-local peers = require("peers")
+local ntfy = require("/lib/ntfy")
+local peers = require("/etc/peers")
 
 local timeout = 1
 local interval = 0.5

@@ -18,6 +18,9 @@ local packages = {
         }
     },
     ["pingpong"] = {
+        deps = {
+            "ntfy"
+        },
         files = {
             ["cc/pingpong.lua"] = bin
         }
@@ -36,7 +39,7 @@ local packages = {
             "util"
         },
         files = {
-            ["libs/ntfy.lua"] = lib
+            ["cc/ntfy.lua"] = lib
         }
     },
     ["util"] = {

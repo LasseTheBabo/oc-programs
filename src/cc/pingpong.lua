@@ -10,8 +10,8 @@ local side = nil
 peripheral.find("modem", rednet.open)
 
 local ntfy_api, r = ntfy.new({
-    url_path = "/ntfy-url.env",
-    topic_path = "/ntfy-topic.env"
+    url_path = "/etc/ntfy-url.env",
+    topic_path = "/etc/ntfy-topic.env"
 })
 if not ntfy_api then error(r) end
 

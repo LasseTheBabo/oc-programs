@@ -5,7 +5,7 @@ local detector = peripheral.find("playerDetector")
 
 local side = "back"
 local range = 500
-local log_path = "/detector.log"
+local log_path = "/var/log/detector.log"
 
 local handler, r = io.open(log_path, "a")
 if not handler then
@@ -14,8 +14,8 @@ if not handler then
 end
 
 local ntfy_api, r = ntfy.new({
-    url_path = "/url.env",
-    topic_path = "/topic.env"
+    url_path = "/etc/ntfy-url.env",
+    topic_path = "/etc/ntfy-topic.env"
 })
 if not ntfy_api then error(r) end
 

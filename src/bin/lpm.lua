@@ -14,7 +14,7 @@ local packages = {
             "tui"
         },
         files = {
-            ["dfc/dfc-calculator.lua"] = bin
+            ["bin/dfc/dfc-calculator.lua"] = bin
         }
     },
     -- no older dfc control here because s1 and s1.5 are too unsecure...
@@ -26,7 +26,7 @@ local packages = {
             "util"
         },
         files = {
-            ["dfc/dfc-control-g6.lua"] = autorun
+            ["bin/dfc/dfc-control-g6.lua"] = autorun
         }
     },
     ["dfc-screen"] = {
@@ -34,13 +34,29 @@ local packages = {
             "logger"
         },
         files = {
-            ["dfc/dfc-screen.lua"] = autorun
+            ["bin/dfc/dfc-screen.lua"] = autorun
         }
     },
 
     ["backup-pwr"] = {
         files = {
-            ["gerver/backup_pwr.lua"] = rc
+            ["bin/backup-pwr.lua"] = rc
+        }
+    },
+    ["lpm"] = {
+        files = {
+            ["bin/lpm.lua"] = bin
+        }
+    },
+    ["lpm-node"] = {
+        deps = {
+            "stem-c2"
+        },
+        files = {
+            ["bin/stem/lpm-node.lua"] = rc
+        },
+        post = {
+            "rc lpm-node enable"
         }
     },
     ["nuke-logger"] = {
@@ -50,7 +66,7 @@ local packages = {
             "util"
         },
         files = {
-            ["gerver/nuke_logger.lua"] = autorun
+            ["bin/nuke-logger.lua"] = autorun
         }
     },
     ["os-door"] = {
@@ -59,7 +75,7 @@ local packages = {
             "config"
         },
         files = {
-            ["gerver/door.lua"] = autorun
+            ["bin/os-door.lua"] = autorun
         }
     },
     ["stem-logger"] = {
@@ -70,7 +86,7 @@ local packages = {
             "util"
         },
         files = {
-            ["stem-logger.lua"] = bin
+            ["bin/stem/stem-logger.lua"] = bin
         }
     },
     ["stem-uptime-server"] = {
@@ -80,7 +96,7 @@ local packages = {
             "util"
         },
         files = {
-            ["gerver/stem-uptime-server.lua"] = rc
+            ["bin/stem/stem-uptime-server.lua"] = rc
         },
         post = {
             "rc stem-uptime-server enable"
@@ -93,7 +109,7 @@ local packages = {
             "util"
         },
         files = {
-            ["gerver/stem-uptime-client.lua"] = rc
+            ["bin/stem/stem-uptime-client.lua"] = rc
         },
         post = {
             "rc stem-uptime-client enable"
@@ -104,7 +120,7 @@ local packages = {
             "stem-c2"
         },
         files = {
-            ["gerver/stem-uptime-c2.lua"] = rc
+            ["bin/stem/stem-uptime-c2.lua"] = rc
         },
         post = {
             "rc stem-uptime-c2 enable"
@@ -142,12 +158,6 @@ local packages = {
             ["stem.lua"] = lib
         }
     },
-    ["stem-ocvm"] = { -- version for ocvm because ocvm's internet_ready is broken
-        files = {
-            ["libs/stem-ocvm.lua"] = lib,
-            ["libs/internetready.lua"] = lib
-        }
-    },
     ["stem-c2"] = {
         deps = {
             "stem-conn",
@@ -166,6 +176,12 @@ local packages = {
         },
         files = {
             ["libs/stem-conn.lua"] = lib
+        }
+    },
+    ["stem-ocvm"] = { -- version for ocvm because ocvm's internet_ready is broken
+        files = {
+            ["libs/stem-ocvm.lua"] = lib,
+            ["libs/internetready.lua"] = lib
         }
     },
     ["syslog"] = {
@@ -199,23 +215,6 @@ local packages = {
     ["util"] = {
         files = {
             ["libs/util.lua"] = lib
-        }
-    },
-
-    ["lpm"] = {
-        files = {
-            ["lpm.lua"] = bin
-        }
-    },
-    ["lpm-node"] = {
-        deps = {
-            "stem-c2"
-        },
-        files = {
-            ["gerver/lpm-node.lua"] = rc
-        },
-        post = {
-            "rc lpm-node enable"
         }
     },
     ["test"] = {

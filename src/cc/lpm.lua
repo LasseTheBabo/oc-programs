@@ -138,17 +138,17 @@ local command, pkg = ...
 
 if not commands[command] then
     help()
-    exit(1)
+    return
 else
     if not pkg then
         print("pkg needed")
         help()
-        exit(1)
+        return
     end
 
     local success, r = commands[command](pkg)
     if not success then
         print("error: " .. tostring(r))
-        exit(1)
+        return
     end
 end

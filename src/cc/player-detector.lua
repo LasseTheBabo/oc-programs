@@ -43,7 +43,7 @@ while true do
             local pos = detector.getPlayerPos(name)
             local msg = string.format("[%s] %s in %dm range: (x=%d, y=%d, z=%d)\n", time(), name, range, pos.x, pos.y, pos.z)
 
-            ntfy_api:notify(msg)
+            ntfy_api:notify(msg, "Player Detector")
             handler:write(msg)
             handler:flush()
         end

@@ -5,13 +5,13 @@ local timeout = 1
 local interval = 0.5
 local protocol = "mesh_hb"
 local me = os.getComputerID()
-local side = "bottom"
+local side = nil
 
 peripheral.find("modem", rednet.open)
 
 local ntfy_api, r = ntfy.new({
-    url_path = "/url.env",
-    topic_path = "/topic.env"
+    url_path = "/ntfy-url.env",
+    topic_path = "/ntfy-topic.env"
 })
 if not ntfy_api then error(r) end
 

@@ -1,6 +1,7 @@
 local util = require("/lib/util")
 
-local url = util.load("/etc/kuma-url.env")
+local url, r = util.load("/etc/kuma-url.env")
+if not url then error(r) end
 
 while true do
     local on = false

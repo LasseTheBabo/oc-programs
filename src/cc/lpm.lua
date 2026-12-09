@@ -61,7 +61,7 @@ local function download(url, path)
     if not success then return false, result end
 
     if not fs.exists(path) then
-        local ok, r = fs.makeDirectory(path)
+        local ok, r = fs.makeDir(path)
         if not ok then return false, r end
     end
 

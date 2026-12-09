@@ -60,9 +60,9 @@ local function download(url, path)
     end)
     if not success then return false, result end
 
-    local dir = fs.getDir()
+    local dir = fs.getDir(path)
     if dir and not fs.exists(dir) then
-        local ok, r = fs.makeDir(dir)
+        local ok, r = pcall(fs.makeDir, dir)
         if not ok then return false, r end
     end
 

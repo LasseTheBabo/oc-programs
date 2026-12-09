@@ -6,7 +6,8 @@
         "stop",
         "peripheral",
         "sleep",
-        "http"
+        "http",
+        "fs"
     ],
     "Lua.diagnostics.disable": [
         "undefined-field"

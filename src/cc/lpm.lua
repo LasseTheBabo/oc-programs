@@ -1,5 +1,7 @@
 local bin = "/bin/"
 local lib = "/lib/"
+local autorun = "autorun"
+local repo = "https://raw.githubusercontent.com/LasseTheBabo/oc-programs/refs/heads/master/src/"
 
 local packages = {
     ["kuma-client"] = {
@@ -34,7 +36,7 @@ local packages = {
             "util"
         },
         files = {
-            ["cc/ntfy.lua"] = lib
+            ["libs/ntfy.lua"] = lib
         }
     },
     ["util"] = {
@@ -43,3 +45,110 @@ local packages = {
         }
     }
 }
+
+local function download(url, path)
+    if not url then return url, "invalid url" end
+    if not path then return path, "invalid path" end
+
+    local success, result = pcall(function()
+        local h, r = http.get(url, nil, true)
+        if not h then error(r or "request failed", 0) end
+
+        local data = h.readAll()
+        h.close()
+        return data
+    end)
+    if not success then return false, result end
+
+    if not fs.exists(path) then
+        local ok, r = fs.makeDirectory(path)
+        if not ok then return false, r end
+    end
+
+    local file, r = io.open(path, "wb")
+    if not file then return file, r end
+
+    file:write(result)
+    file:close()
+
+    return true
+end
+
+local function install(name, force, originalName)
+    local pkg = packages[name]
+
+    if not pkg then
+        return false, string.format("package \"%s\" not found", name)
+    end
+
+
+    local dependencies = pkg.deps
+    if dependencies then
+        for _, dependency in ipairs(dependencies) do
+            local success, r = install(dependency, force)
+            if not success then
+                return false, string.format("failed to install %s: %s", dependency, r)
+            end
+        end
+    end
+
+    for url_path, local_path in pairs(pkg.files) do
+        local url = (pkg.repo and pkg.repo or repo) .. url_path
+        local path = local_path .. url_path:match("[^/]+$")
+        if local_path == autorun then path = "/startup.lua" end
+
+        if force or not fs.exists(path) then
+            print(string.format("downloading %s -> %s", name, path))
+            local success, r = download(url, path)
+            if not success then
+                return false, string.format("failed to download %s: %s", path, r)
+            end
+        end
+    end
+
+    if name == originalName and pkg.post then
+        for _, cmd in ipairs(pkg.post) do
+            shell.run(cmd)
+            print(cmd)
+        end
+    end
+
+    return true
+end
+
+local commands = {
+    ["install"] = function(pkg)
+        return install(pkg, false, pkg)
+    end,
+
+    ["update"] = function(pkg)
+        return install(pkg, true, pkg)
+    end
+}
+
+local function help()
+    local list = {}
+    for cmd in pairs(commands) do table.insert(list, cmd) end
+    table.sort(list)
+
+    print(string.format("usage: lpm [%s] <pkg-name>", table.concat(list, "|")))
+end
+
+local command, pkg = ...
+
+if not commands[command] then
+    help()
+    exit(1)
+else
+    if not pkg then
+        print("pkg needed")
+        help()
+        exit(1)
+    end
+
+    local success, r = commands[command](pkg)
+    if not success then
+        print("error: " .. tostring(r))
+        exit(1)
+    end
+end

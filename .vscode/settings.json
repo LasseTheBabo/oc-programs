@@ -9,7 +9,8 @@
         "http",
         "fs",
         "exit",
-        "shell"
+        "shell",
+        "term"
     ],
     "Lua.diagnostics.disable": [
         "undefined-field"

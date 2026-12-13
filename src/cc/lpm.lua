@@ -33,6 +33,11 @@ local packages = {
             ["cc/player-detector.lua"] = bin
         }
     },
+    ["player-tracker"] = {
+        files = {
+            ["cc/player-tracker.lua"] = bin
+        }
+    },
 
     ["ntfy"] = {
         deps = {

@@ -2,6 +2,8 @@ local detector = peripheral.find("playerDetector")
 
 local lastRows = {}
 
+local time = 2
+
 while true do
     local names = detector.getOnlinePlayers()
     table.sort(names)
@@ -22,7 +24,7 @@ while true do
                     local dy = pos.y - row[3]
                     local dz = pos.z - row[4]
 
-                    v = math.floor(math.sqrt(dx*dx + dy*dy + dz*dz))
+                    v = math.floor(math.sqrt(dx*dx + dy*dy + dz*dz)) / time
                 end
             end
         end
@@ -42,5 +44,5 @@ while true do
     end
 
     lastRows = rows
-    sleep(1)
+    sleep(time)
 end

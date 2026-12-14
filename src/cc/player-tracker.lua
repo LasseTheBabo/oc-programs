@@ -18,11 +18,11 @@ while true do
 
             for _, row in ipairs(lastRows) do
                 if row[1] == name then
-                    local dx = pos.x - row[1]
-                    local dy = pos.y - row[2]
-                    local dz = pos.z - row[3]
+                    local dx = pos.x - row[2]
+                    local dy = pos.y - row[3]
+                    local dz = pos.z - row[4]
 
-                    v = math.sqrt(dx*dx + dy*dy + dz*dz)
+                    v = math.floor(math.sqrt(dx*dx + dy*dy + dz*dz))
                 end
             end
         end
@@ -34,7 +34,7 @@ while true do
     term.setCursorPos(1, 1)
 
     local fmt = "%-" .. w .. "s | %-6s | %-6s | %-6s | %-6s"
-    print(string.format(fmt, "Name", "X", "Y", "Z", "v"))
+    print(string.format(fmt, "Name", "X", "Y", "Z", "v (m/s)"))
     print(string.rep("-", w + 1) .. "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 8) .. string.rep("-", 8))
 
     for _, r in ipairs(rows) do

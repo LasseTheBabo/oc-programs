@@ -33,7 +33,7 @@ while true do
     term.clear()
     term.setCursorPos(1, 1)
 
-    local fmt = "%-" .. w .. "s | %-6s | %-6s | %-6s | %-6s"
+    local fmt = "%-" .. w .. "s | %-6s | %-6s | %-6s | %-8s"
     print(string.format(fmt, "Name", "X", "Y", "Z", "v (m/s)"))
     print(string.rep("-", w + 1) .. "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 8) .. string.rep("-", 8))
 

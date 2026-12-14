@@ -11,7 +11,7 @@ while true do
     for _, name in ipairs(names) do
         if #name > w then w = #name end
         local pos = detector.getPlayerPos(name)
-        local x, y, z, v = "?", "?", "?", "?"
+        local x, y, z, v = "?", "?", "?", "0"
 
         if pos and pos.x then
             x, y, z = math.floor(pos.x), math.floor(pos.y), math.floor(pos.z)

@@ -34,6 +34,9 @@ local packages = {
         }
     },
     ["player-tracker"] = {
+        deps = {
+            "ntfy"
+        },
         files = {
             ["cc/player-tracker.lua"] = bin
         }

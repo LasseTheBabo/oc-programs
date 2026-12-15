@@ -48,14 +48,14 @@ while true do
         local x, y, z, v = "?", "?", "?", "0"
 
         if pos and pos.x then
-            x, y, z = math.floor(pos.x), math.floor(pos.y), math.floor(pos.z)
+            x, y, z = pos.x, pos.y, pos.z
             newLast[name] = {x, y, z}
 
             local p = last[name]
             if p and dt > 0 then
                 local dx, dy, dz = x - p[1], y - p[2], z - p[3]
 
-                v = math.floor(math.sqrt(dx * dx + dy * dy + dz * dz) * 3.6 / dt)
+                v = math.sqrt(dx * dx + dy * dy + dz * dz) * 3.6 / dt
             end
 
             local oob = isOutOfBase(name, x, z)
@@ -87,7 +87,7 @@ while true do
     "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 6))
 
     for _, r in ipairs(rows) do
-        print(string.format(fmt, r[1], tostring(r[2]), tostring(r[3]), tostring(r[4]), tostring(r[5])))
+        print(string.format(fmt, r[1], tostring(math.floor(r[2])), tostring(math.floor(r[3])), tostring(math.floor(r[4])), tostring(math.floor(r[5]))))
     end
 
     sleep(time)

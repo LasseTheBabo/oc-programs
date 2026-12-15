@@ -29,6 +29,10 @@ local function isOutOfBase(name, x, z)
     return true
 end
 
+local function num(n)
+    return type(n) == "number" and tostring(math.floor(n)) or tostring(n)
+end
+
 while true do
     local names = detector.getOnlinePlayers()
     table.sort(names)
@@ -87,7 +91,7 @@ while true do
     "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 8) .. "+" .. string.rep("-", 6))
 
     for _, r in ipairs(rows) do
-        print(string.format(fmt, r[1], tostring(math.floor(r[2])), tostring(math.floor(r[3])), tostring(math.floor(r[4])), tostring(math.floor(r[5]))))
+        print(string.format(fmt, r[1], num(r[2]), num(r[3]), num(r[4]), num(r[5])))
     end
 
     sleep(time)

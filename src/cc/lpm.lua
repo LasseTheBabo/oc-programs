@@ -41,6 +41,11 @@ local packages = {
             ["cc/player-tracker.lua"] = bin
         }
     },
+    ["startup"] = {
+        files = {
+            ["cc/startup.lua"] = autorun
+        }
+    },
 
     ["ntfy"] = {
         deps = {

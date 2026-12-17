@@ -10,7 +10,8 @@
         "fs",
         "exit",
         "shell",
-        "term"
+        "term",
+        "parallel"
     ],
     "Lua.diagnostics.disable": [
         "undefined-field"

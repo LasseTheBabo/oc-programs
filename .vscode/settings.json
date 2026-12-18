@@ -11,7 +11,8 @@
         "exit",
         "shell",
         "term",
-        "parallel"
+        "parallel",
+        "textutils"
     ],
     "Lua.diagnostics.disable": [
         "undefined-field"

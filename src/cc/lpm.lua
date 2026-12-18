@@ -1,6 +1,7 @@
 local bin = "/bin/"
 local lib = "/lib/"
 local autorun = "autorun"
+local database = "/etc/lpm.db"
 local repo = "https://raw.githubusercontent.com/LasseTheBabo/oc-programs/refs/heads/master/src/"
 
 local packages = {
@@ -61,6 +62,21 @@ local packages = {
         }
     }
 }
+
+-- move this shit to a lib for future things?
+local function loadDb()
+    if not fs.exists(database) then return {} end
+    local f = fs.open(database, "r")
+    local data = textutils.unserialize(f.readAll())
+    return type(data) == "table" and data or {}
+end
+
+local function saveDb()
+    fs.makeDir(fs.getDIr(database))
+    local f = fs.open(database, "w")
+    f.write(textutils.serialize(database))
+    f.close()
+end
 
 local function download(url, path)
     if not url then return url, "invalid url" end

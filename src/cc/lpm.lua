@@ -1,7 +1,6 @@
 local bin = "/bin/"
 local lib = "/lib/"
-local rc = "/etc/rc.d/"
-local autorun = "autorun"
+local autorun = "/etc/rc.d/"
 local startup = "startup"
 local database = "/etc/lpm.db"
 local repo = "https://raw.githubusercontent.com/LasseTheBabo/oc-programs/refs/heads/master/src/"
@@ -142,7 +141,7 @@ local function install(name, force, originalName)
         local url = (pkg.repo or repo) .. url_path
         local file_name = url_path:match("[^/]+$")
         local path = local_path .. file_name
-        autorun_path = rc .. file_name
+        autorun_path = autorun .. file_name
 
         if local_path == startup then path = "/startup.lua" end
         if local_path == autorun then

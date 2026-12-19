@@ -206,7 +206,7 @@ commands["remove"] = function(pkg) -- purge yo ass
 
     local users = dependents(pkg)
     if #users > 0 then
-        return false, "required by: " .. table.concat(e.deps, ", ")
+        return false, "required by: " .. table.concat(users, ", ")
     end
 
     for _, path in ipairs(e.files) do
@@ -242,12 +242,6 @@ if not commands[command] then
     help()
     return
 else
-    if not pkg then
-        print("pkg needed")
-        help()
-        return
-    end
-
     local success, r = commands[command](pkg)
     if not success then
         print("error: " .. tostring(r))

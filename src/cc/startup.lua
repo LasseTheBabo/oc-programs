@@ -49,7 +49,7 @@ while true do
             end
         end
 
-        if #tasks > 0 then parallel.waitForAny(table.unpack(tasks)) end
+        if #tasks > 0 then parallel.waitForAll(table.unpack(tasks)) end
     end)
 
     if not ok then print("error in startup: ", r) end

@@ -160,7 +160,7 @@ local function install(name, force, originalName)
         files = installedFiles,
         deps = pkg.deps or {},
         explicit = (name == originalName) or (db[name] and db[name].explicit) or false,
-        autorun = autorun_path
+        autorun = autorun_path or "-"
     }
 
     saveDb(db)

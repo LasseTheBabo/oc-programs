@@ -1,3 +1,7 @@
+local lpm = "/bin/lpm.lua"
+local database = "/etc/lpm.db"
+local rc = "/etc/rc.d"
+
 local function wait(t)
     local id = os.startTimer(t)
     repeat
@@ -5,23 +9,50 @@ local function wait(t)
     until e == "timer" and i == id
 end
 
-while true do
-    pcall(function()
-        local database = "/etc/lpm.db"
-        if fs.exists(database) then
-            local f = fs.open(database, "r")
-            local data = textutils.unserialize(f.readAll())
-            local db =  type(data) == "table" and data or {}
+local function loadDb()
+    if not fs.exists(database) then return {} end
+    local f = fs.open(database, "r")
+    if not f then return {} end
+    local data = textutils.unserialize(f.readAll())
+    f.close()
+    return type(data) == "table" and data or {}
+end
 
-            for n in pairs(db) do
-                shell.run(string.format("/bin/lpm.lua update %s", n))
+local function updateAll()
+    if not fs.exists(lpm) then return end
+
+    for n in pairs(loadDb()) do
+        print(string.format("-- updating %s --", n))
+        shell.run(string.format("%s update %s", lpm, n))
+    end
+end
+
+local function service(path)
+    while true do
+        print("starting " .. path)
+        shell.run(path)
+        wait(1)
+    end
+end
+
+updateAll()
+
+while true do
+    local ok, r = pcall(function()
+        local tasks = {}
+        if fs.isDir(rc) then
+            for _, name in ipairs(fs.list(rc)) do
+                local path = fs.combine(rc, name)
+                if not fs.isDir(path) then
+                    table.insert(tasks, service(path))
+                end
             end
         end
 
-        local function a() shell.run("/bin/pingpong.lua") end
-        local function b() shell.run("/bin/kuma-client.lua") end
-        parallel.waitForAny(a, b)
+        if #tasks > 0 then parallel.waitForAny(table.unpack(tasks)) end
     end)
+
+    if not ok then print("error in startup: ", r) end
 
     wait(1)
 end

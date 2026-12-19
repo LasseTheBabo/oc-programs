@@ -1,6 +1,8 @@
 local bin = "/bin/"
 local lib = "/lib/"
+local rc = "/etc/rc.d/"
 local autorun = "autorun"
+local startup = "startup"
 local database = "/etc/lpm.db"
 local repo = "https://raw.githubusercontent.com/LasseTheBabo/oc-programs/refs/heads/master/src/"
 
@@ -10,7 +12,7 @@ local packages = {
             "util"
         },
         files = {
-            ["cc/kuma-client.lua"] = bin
+            ["cc/kuma-client.lua"] = autorun
         }
     },
     ["lpm"] = {
@@ -23,7 +25,7 @@ local packages = {
             "ntfy"
         },
         files = {
-            ["cc/pingpong.lua"] = bin
+            ["cc/pingpong.lua"] = autorun
         }
     },
     ["player-detector"] = {
@@ -31,7 +33,7 @@ local packages = {
             "ntfy"
         },
         files = {
-            ["cc/player-detector.lua"] = bin
+            ["cc/player-detector.lua"] = autorun
         }
     },
     ["player-tracker"] = {
@@ -39,12 +41,12 @@ local packages = {
             "ntfy"
         },
         files = {
-            ["cc/player-tracker.lua"] = bin
+            ["cc/player-tracker.lua"] = autorun
         }
     },
     ["startup"] = {
         files = {
-            ["cc/startup.lua"] = autorun
+            ["cc/startup.lua"] = startup
         }
     },
 
@@ -64,10 +66,13 @@ local packages = {
 }
 
 -- move this shit to a lib for future things?
+-- nvm lpm shouldnt run on dependencies
 local function loadDb()
     if not fs.exists(database) then return {} end
     local f = fs.open(database, "r")
+    if not f then return {} end
     local data = textutils.unserialize(f.readAll())
+    f.close()
     return type(data) == "table" and data or {}
 end
 
@@ -134,8 +139,13 @@ local function install(name, force, originalName)
     local installedFiles = {}
     for url_path, local_path in pairs(pkg.files) do
         local url = (pkg.repo or repo) .. url_path
-        local path = local_path .. url_path:match("[^/]+$")
-        if local_path == autorun then path = "/startup.lua" end
+        local file_name = url_path:match("[^/]+$")
+        local path = local_path .. file_name
+
+        if local_path == startup then path = "/startup.lua" end
+        if local_path == autorun then
+            io.open(rc .. file_name, "w"):write("shell.run(\"" .. path .. "\", ...)"):close()
+        end
 
         print(string.format("downloading %s -> %s", name, path))
         local success, r = download(url, path)

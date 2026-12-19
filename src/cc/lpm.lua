@@ -137,14 +137,16 @@ local function install(name, force, originalName)
     end
 
     local installedFiles = {}
+    local autorun_path
     for url_path, local_path in pairs(pkg.files) do
         local url = (pkg.repo or repo) .. url_path
         local file_name = url_path:match("[^/]+$")
         local path = local_path .. file_name
+        autorun_path = rc .. file_name
 
         if local_path == startup then path = "/startup.lua" end
         if local_path == autorun then
-            io.open(rc .. file_name, "w"):write("shell.run(\"" .. path .. "\", ...)"):close()
+            io.open(autorun_path, "w"):write("shell.run(\"" .. path .. "\", ...)"):close()
         end
 
         print(string.format("downloading %s -> %s", name, path))
@@ -159,6 +161,7 @@ local function install(name, force, originalName)
         files = installedFiles,
         deps = pkg.deps or {},
         explicit = (name == originalName) or (db[name] and db[name].explicit) or false,
+        autorun = autorun_path
     }
 
     saveDb(db)
@@ -206,6 +209,7 @@ commands["info"] = function(pkg)
 
     print("files: " .. table.concat(e.files, ", "))
     print("deps: " .. table.concat(e.deps, ", "))
+    print("autorun: " .. e.autorun)
 
     return true
 end
@@ -223,6 +227,10 @@ commands["remove"] = function(pkg) -- purge yo ass
         if fs.exists(path) then fs.delete(path) end
     end
 
+    if e.autorun then
+        if fs.exists(e.autorun) then fs.delete(e.autorun) end
+    end
+
     db[pkg] = nil
     saveDb(db)
 
@@ -234,6 +242,13 @@ commands["install"] = function(pkg)
 end
 
 commands["update"] = function(pkg)
+    if pkg == "*" then
+        for n in pairs(db) do
+            if not install(n, true, n) then return false end
+        end
+
+        return true
+    end
     return install(pkg, true, pkg)
 end
 

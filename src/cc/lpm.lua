@@ -147,7 +147,8 @@ local function install(name, force, originalName)
 
     db[name] = {
         files = installedFiles,
-        explicit = (name == originalName) or (db[name] and db[name].explicit) or false
+        deps = pkg.deps or {},
+        explicit = (name == originalName) or (db[name] and db[name].explicit) or false,
     }
 
     saveDb(db)
@@ -165,9 +166,9 @@ end
 local function dependents(name) -- reverse deps
     local out = {}
 
-    for name, entry in pairs(db) do
+    for n, entry in pairs(db) do
         for _, d in ipairs(entry.deps) do
-            if d == name then table.insert(out, name) end
+            if d == name then table.insert(out, n) end
         end
     end
 

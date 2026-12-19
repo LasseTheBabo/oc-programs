@@ -71,12 +71,14 @@ local function loadDb()
     return type(data) == "table" and data or {}
 end
 
-local function saveDb()
-    fs.makeDir(fs.getDIr(database))
+local function saveDb(db)
+    fs.makeDir(fs.getDir(database))
     local f = fs.open(database, "w")
-    f.write(textutils.serialize(database))
+    f.write(textutils.serialize(db))
     f.close()
 end
+
+local db = loadDb()
 
 local function download(url, path)
     if not url then return url, "invalid url" end
@@ -114,6 +116,10 @@ local function install(name, force, originalName)
         return false, string.format("package \"%s\" not found", name)
     end
 
+    if db[name] and not force then
+        if name == originalName then print(name .. " is already installed") end
+        return true
+    end
 
     local dependencies = pkg.deps
     if dependencies then
@@ -125,19 +131,26 @@ local function install(name, force, originalName)
         end
     end
 
+    local installedFiles = {}
     for url_path, local_path in pairs(pkg.files) do
-        local url = (pkg.repo and pkg.repo or repo) .. url_path
+        local url = (pkg.repo or repo) .. url_path
         local path = local_path .. url_path:match("[^/]+$")
         if local_path == autorun then path = "/startup.lua" end
 
-        if force or not fs.exists(path) then
-            print(string.format("downloading %s -> %s", name, path))
-            local success, r = download(url, path)
-            if not success then
-                return false, string.format("failed to download %s: %s", path, r)
-            end
+        print(string.format("downloading %s -> %s", name, path))
+        local success, r = download(url, path)
+        if not success then
+            return false, string.format("failed to download %s: %s", path, r)
         end
+        table.insert(installedFiles, path)
     end
+
+    db[name] = {
+        files = installedFiles,
+        explicit = (name == originalName) or (db[name] and db[name].explicit) or false
+    }
+
+    saveDb(db)
 
     if name == originalName and pkg.post then
         for _, cmd in ipairs(pkg.post) do
@@ -149,15 +162,70 @@ local function install(name, force, originalName)
     return true
 end
 
-local commands = {
-    ["install"] = function(pkg)
-        return install(pkg, false, pkg)
-    end,
+local function dependents(name) -- reverse deps
+    local out = {}
 
-    ["update"] = function(pkg)
-        return install(pkg, true, pkg)
+    for name, entry in pairs(db) do
+        for _, d in ipairs(entry.deps) do
+            if d == name then table.insert(out, name) end
+        end
     end
-}
+
+    return out
+end
+
+local commands = {}
+
+commands["list"] = function()
+    local names = {}
+    for name in pairs(db) do table.insert(names, name) end
+
+    table.sort(names) -- mhhh autistic sorting
+
+    for _, name in ipairs(names) do
+        print(name .. (db[name].explicit and "" or " (dep)"))
+    end
+
+    return true
+end
+
+commands["info"] = function(pkg)
+    local e = db[pkg]
+    if not e then return false, pkg .. " is not installed" end
+
+    print("files: " .. table.concat(e.files, ", "))
+    print("deps: " .. table.concat(e.deps, ", "))
+
+    return true
+end
+
+commands["remove"] = function(pkg) -- purge yo ass
+    local e = db[pkg]
+    if not e then return false, pkg .. " is not installed" end
+
+    local users = dependents(pkg)
+    if #users > 0 then
+        return false, "required by: " .. table.concat(e.deps, ", ")
+    end
+
+    for _, path in ipairs(e.files) do
+        if fs.exists(path) then fs.delete(path) end
+    end
+
+    db[pkg] = nil
+    saveDb(db)
+
+    return true
+end
+
+commands["install"] = function(pkg)
+    return install(pkg, false, pkg)
+end
+
+commands["update"] = function(pkg)
+    return install(pkg, true, pkg)
+end
+
 
 local function help()
     local list = {}

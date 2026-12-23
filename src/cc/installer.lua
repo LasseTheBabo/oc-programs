@@ -6,30 +6,30 @@ local commands = {
 
 local templates = {
     ["tracker"] = {
-        "/bin/lpm.lua update pingpong",
         "/bin/lpm.lua update player-tracker",
+        "/bin/lpm.lua update pingpong",
         "/bin/lpm.lua update startup",
     },
     ["detector"] = {
-        "/bin/lpm.lua update pingpong",
         "/bin/lpm.lua update player-detector",
+        "/bin/lpm.lua update pingpong",
         "/bin/lpm.lua update startup",
     },
     ["kuma"] = {
-        "/bin/lpm.lua update pingpong",
         "/bin/lpm.lua update kuma-client",
+        "/bin/lpm.lua update pingpong",
         "/bin/lpm.lua update startup",
     }
 }
 
-for cmd in ipairs(commands) do
+for _, cmd in ipairs(commands) do
     shell.run(cmd)
 end
 
 local template = ...
 
 if templates[template] then
-    for cmd in ipairs(templates[template]) do
+    for _, cmd in ipairs(templates[template]) do
         shell.run(cmd)
     end
 end

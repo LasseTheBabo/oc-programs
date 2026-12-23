@@ -11,8 +11,9 @@ local packages = {
             "util"
         },
         files = {
-            ["cc/kuma-client.lua"] = autorun
-        }
+            ["cc/kuma-client.lua"] = bin
+        },
+        autorun = true
     },
     ["lpm"] = {
         files = {
@@ -24,24 +25,27 @@ local packages = {
             "ntfy"
         },
         files = {
-            ["cc/pingpong.lua"] = autorun
-        }
+            ["cc/pingpong.lua"] = bin
+        },
+        autorun = true
     },
     ["player-detector"] = {
         deps = {
             "ntfy"
         },
         files = {
-            ["cc/player-detector.lua"] = autorun
-        }
+            ["cc/player-detector.lua"] = bin
+        },
+        autorun = true
     },
     ["player-tracker"] = {
         deps = {
             "ntfy"
         },
         files = {
-            ["cc/player-tracker.lua"] = autorun
-        }
+            ["cc/player-tracker.lua"] = bin
+        },
+        autorun = true
     },
     ["startup"] = {
         files = {
@@ -144,7 +148,7 @@ local function install(name, force, originalName)
         autorun_path = autorun .. file_name
 
         if local_path == startup then path = "/startup.lua" end
-        if local_path == autorun then
+        if pkg.autorun then
             io.open(autorun_path, "w"):write("shell.run(\"" .. path .. "\", ...)"):close()
         end
 

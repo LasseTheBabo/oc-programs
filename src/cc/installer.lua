@@ -8,14 +8,17 @@ local templates = {
     ["tracker"] = {
         "/bin/lpm.lua update pingpong",
         "/bin/lpm.lua update player-tracker",
+        "/bin/lpm.lua update startup",
     },
     ["detector"] = {
         "/bin/lpm.lua update pingpong",
         "/bin/lpm.lua update player-detector",
+        "/bin/lpm.lua update startup",
     },
     ["kuma"] = {
         "/bin/lpm.lua update pingpong",
         "/bin/lpm.lua update kuma-client",
+        "/bin/lpm.lua update startup",
     }
 }
 

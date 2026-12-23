@@ -44,7 +44,7 @@ while true do
             for _, name in ipairs(fs.list(rc)) do
                 local path = fs.combine(rc, name)
                 if not fs.isDir(path) then
-                    table.insert(tasks, service(path))
+                    table.insert(tasks, function() service(path) end)
                 end
             end
         end

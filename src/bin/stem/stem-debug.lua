@@ -12,7 +12,7 @@ local server = stem.connect(domain)
 
 server:subscribe(channel)
 
-server:send()
+server:send(channel, "hello")
 
 --while true do
 --  local name, channel_id, message = event.pull('stem_message')

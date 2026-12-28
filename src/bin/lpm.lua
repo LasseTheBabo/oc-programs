@@ -78,6 +78,15 @@ local packages = {
             ["bin/os-door.lua"] = autorun
         }
     },
+    ["stem-debug"] = {
+        deps = {
+            "stem",
+            "util"
+        },
+        files = {
+            ["bin/stem/stem-debug.lua"] = bin
+        }
+    },
     ["stem-logger"] = {
         deps = {
             "logger",

@@ -27,9 +27,10 @@ event.listen('stem_message', function(_, _, channel_id, message)
 end)
 
 -- you can also send message to the channel
-server:send(channel, 'hello there')
+server:send(channel, 'waiting 5 seconds')
+os.sleep(5)
 
-os.sleep("5")
+server:send(channel, "bye")
 
 
 -- unsubscribe from channel events

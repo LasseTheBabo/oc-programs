@@ -43,6 +43,11 @@ local packages = {
             ["bin/backup-pwr.lua"] = rc
         }
     },
+    ["image-spinner"] = {
+        files = {
+            ["bin/image-spinner"] = bin
+        }
+    },
     ["lpm"] = {
         files = {
             ["bin/lpm.lua"] = bin
